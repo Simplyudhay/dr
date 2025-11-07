@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Raja Mahesh - Senior Consultant Nephrologist | Apollo Hospitals Chennai</title>
+    <meta name="description" content="Dr. Raja Mahesh, Senior Consultant Nephrologist with 32+ years experience at Apollo Hospitals, Chennai. Expert in Kidney Disease, Dialysis, Transplant & more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8E0 100%);
+            color: #2C3E50;
+            overflow-x: hidden;
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #E63946 0%, #F25C67 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .kidney-loader {
+            width: 120px;
+            height: 140px;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .kidney-shape {
+            width: 100px;
+            height: 120px;
+            background: #FFF5F0;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            left: 10px;
+            animation: rotate 3s linear infinite;
+        }
+
+        .kidney-inner {
+            width: 40px;
+            height: 60px;
+            background: #E63946;
+            border-radius: 50%;
+            position: absolute;
+            left: 30px;
+            top: 30px;
+            opacity: 0.3;
+        }
+
+        .preloader-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Main Content */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF5F0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #E63946;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D02A37;
+        }
+
+        /* Animated Elements */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.2);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #E63946 0%, #F25C67 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Icon Animations */
+        .icon-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Stat Cards */
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: #E63946;
+            transform: scale(1.05);
+        }
+
+        /* Achievement Badges */
+        .badge {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #2C3E50;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .badge:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        /* Landmark Case Highlight */
+        .landmark-card {
+            background: linear-gradient(135deg, #E8F4F8 0%, #D4EDF7 100%);
+            border-left: 6px solid #E63946;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landmark-card::before {
+            content: '🏆';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            right: -2rem;
+            top: -2rem;
+            transform: rotate(-15deg);
+        }
+
+        /* Specialization Cards */
+        .spec-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #F0F0F0;
+            cursor: default;
+        }
+
+        .spec-card:hover {
+            border-color: #E63946;
+            transform: translateY(-5px);
+            background: #FFF5F0;
+        }
+
+        .spec-card i {
+            transition: transform 0.3s ease;
+        }
+
+        .spec-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Location Cards */
+        .location-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 2px solid #F0F0F0;
+            cursor: pointer;
+        }
+
+        .location-card:hover {
+            border-color: #E63946;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.15);
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 2px solid #F0F0F0;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            border-color: #E63946;
+            transform: scale(1.03);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            font-size: 5rem;
+            color: #E63946;
+            opacity: 0.1;
+            top: 0.5rem;
+            left: 1rem;
+            font-family: Georgia, serif;
+        }
+
+        /* Stars */
+        .stars {
+            color: #FFD700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .kidney-loader {
+                width: 80px;
+                height: 100px;
+            }
+
+            .kidney-shape {
+                width: 70px;
+                height: 85px;
+            }
+
+            .preloader-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #ffffff 0%, #FFF5F0 100%);
+            border-radius: 2rem;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid #E63946;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-photo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #E63946, #F25C67);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #6C7A89;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Timeline for Education */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid #E63946;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #E63946;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #E63946;
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="kidney-loader">
+            <div class="kidney-shape">
+                <div class="kidney-inner"></div>
+            </div>
+        </div>
+        <div class="preloader-text">Loading...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="hero-section">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-shrink-0">
+                        <img src="https://images.apollo247.in/doctors/abc51ba4-6e8c-4191-a04e-e4f6772a321b-1734690687099.png?tr=w-150,c-at_max,f-auto,q-80,dpr-2" 
+                             alt="Dr. Raja Mahesh" 
+                             class="doctor-photo">
+                    </div>
+                    <div class="flex-grow text-center md:text-left">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">Dr. Raja Mahesh</h1>
+                        <p class="text-xl md:text-2xl text-gray-600 mb-3">Senior Consultant Nephrologist</p>
+                        <p class="text-lg text-gray-500 mb-6 flex items-center justify-center md:justify-start gap-2">
+                            <i class="fas fa-hospital text-red-500"></i>
+                            <span>Apollo Hospitals, Chennai</span>
+                        </p>
+                        <a href="https://www.apollo247.com/doctors/dr-raja-mahesh-abc51ba4-6e8c-4191-a04e-e4f6772a321b" 
+                           target="_blank" 
+                           class="btn-primary">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            Book Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="stat-card hover-card">
+                    <div class="text-5xl mb-3">
+                        <i class="fas fa-user-md text-red-500 icon-float"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-red-500 mb-1">32+</div>
+                    <div class="text-gray-600 font-medium">Years Experience</div>
+                </div>
+                <div class="stat-card hover-card" style="animation-delay: 0.1s;">
+                    <div class="text-5xl mb-3">
+                        <i class="fas fa-thumbs-up text-green-500 icon-float"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-green-500 mb-1">96%</div>
+                    <div class="text-gray-600 font-medium">Patient Recommendation</div>
+                </div>
+                <div class="stat-card hover-card" style="animation-delay: 0.2s;">
+                    <div class="text-5xl mb-3">
+                        <i class="fas fa-users text-blue-500 icon-float"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-blue-500 mb-1">200+</div>
+                    <div class="text-gray-600 font-medium">Patients Treated</div>
+                </div>
+                <div class="stat-card hover-card" style="animation-delay: 0.3s;">
+                    <div class="text-5xl mb-3">
+                        <i class="fas fa-graduation-cap text-purple-500 icon-float"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-purple-500 mb-1">MBBS, MRCP</div>
+                    <div class="text-gray-600 font-medium">UK Qualified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Education &amp; Qualifications</h2>
+                <p class="section-subtitle">Excellence in Medical Training</p>
+            </div>
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl p-8 shadow-lg">
+                <div class="timeline-item">
+                    <div class="text-sm text-gray-500 mb-1">1993</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">MBBS</h3>
+                    <p class="text-gray-600">Madras University, Chennai</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="text-sm text-gray-500 mb-1">1998</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">MRCP (UK)</h3>
+                    <p class="text-gray-600">Royal Colleges of Physicians, London</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Achievements &amp; Recognition</h2>
+                <p class="section-subtitle">Awards &amp; Academic Excellence</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="badge hover-card">
+                        <i class="fas fa-trophy text-2xl"></i>
+                        <span>Ranked 74th out of 70,000 in All India PG Exam</span>
+                    </div>
+                    <div class="badge hover-card">
+                        <i class="fas fa-medal text-2xl"></i>
+                        <span>Gold Medal in Medicine</span>
+                    </div>
+                    <div class="badge hover-card">
+                        <i class="fas fa-medal text-2xl"></i>
+                        <span>Gold Medal in Surgery</span>
+                    </div>
+                    <div class="badge hover-card">
+                        <i class="fas fa-award text-2xl"></i>
+                        <span>University Medal in Pathology</span>
+                    </div>
+                    <div class="badge hover-card md:col-span-2">
+                        <i class="fas fa-award text-2xl"></i>
+                        <span>University Medal in Anatomy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Landmark Case -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">A Milestone in Kidney Care</h2>
+                <p class="section-subtitle">First in India</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="landmark-card hover-card">
+                    <div class="relative z-10">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="text-5xl text-red-500">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3">Historic Achievement</h3>
+                                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                                    Dr. Raja Mahesh successfully managed the <strong>first pregnancy in India</strong> for a dialysis patient with SLE (Systemic Lupus Erythematosus). After 2 years on dialysis, the patient delivered a healthy baby weighing 2.1 kg.
+                                </p>
+                                <a href="https://www.newindianexpress.com/cities/chennai/2010/Jul/28/haemodialysis-patient-gives-birth-to-baby-173591.html" 
+                                   target="_blank" 
+                                   class="inline-flex items-center gap-2 text-red-500 font-semibold hover:text-red-600 transition-colors">
+                                    <i class="fas fa-newspaper"></i>
+                                    Read the full story in New Indian Express
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specializations -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Areas of Expertise</h2>
+                <p class="section-subtitle">Comprehensive Kidney Care</p>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    <div class="spec-card">
+                        <i class="fas fa-heartbeat text-4xl text-red-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Chronic Kidney Disease</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-syringe text-4xl text-blue-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Dialysis</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-hand-holding-medical text-4xl text-green-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Kidney Transplant</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-exclamation-triangle text-4xl text-orange-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Acute Kidney Injury</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-gem text-4xl text-purple-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Kidney Stones</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-virus text-4xl text-pink-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Nephrotic Syndrome</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-dna text-4xl text-indigo-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Polycystic Kidney Disease</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-bacteria text-4xl text-yellow-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">UTI</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-heart-pulse text-4xl text-red-600 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Hypertension</p>
+                    </div>
+                    <div class="spec-card">
+                        <i class="fas fa-hospital-user text-4xl text-teal-500 mb-3"></i>
+                        <p class="font-semibold text-gray-800">Nephrology ICU Care</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Locations -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Consultation Locations</h2>
+                <p class="section-subtitle">Visit Dr. Mahesh at Apollo Facilities</p>
+            </div>
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <a href="https://maps.google.com/maps?q=Apollo+Hospitals+Greams+Road+Chennai" 
+                       target="_blank" 
+                       class="location-card">
+                        <div class="flex items-start gap-4">
+                            <div class="text-4xl text-red-500">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Apollo Hospitals, Greams Road</h3>
+                                <div class="flex items-center gap-2 text-gray-600 mb-3">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Mon–Sat: 12:00 PM – 2:45 PM</span>
+                                </div>
+                                <div class="text-red-500 font-semibold flex items-center gap-2">
+                                    <i class="fas fa-directions"></i>
+                                    <span>Get Directions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="https://maps.google.com/maps?q=Apollo+First+Med+Kilpauk+Chennai" 
+                       target="_blank" 
+                       class="location-card">
+                        <div class="flex items-start gap-4">
+                            <div class="text-4xl text-red-500">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Apollo First Med, Kilpauk</h3>
+                                <div class="flex items-center gap-2 text-gray-600 mb-3">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Mon–Sat: 3:00 PM – 5:30 PM</span>
+                                </div>
+                                <div class="text-red-500 font-semibold flex items-center gap-2">
+                                    <i class="fas fa-directions"></i>
+                                    <span>Get Directions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="container mx-auto px-4 py-12 fade-in">
+            <div class="section-header">
+                <h2 class="section-title">Kind Words from Patients</h2>
+                <p class="section-subtitle">Real Stories, Real Care</p>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 mb-4 relative z-10">"Dr. Raja Mahesh is expert in treating kidney disease. I am undergoing treatment with him since 6 years. He has saved my life. Thank you sir for being care taking and be patient with me in clearing all my doubts. We are always grateful to you sir."</p>
+                        <p class="font-semibold text-gray-800">– Patient with Chronic Kidney Disease (CKD)</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 mb-4 relative z-10">"I had a great experience with Doctor. He is extremely good and understanding. Rather than prescribing loads of meds, he is more focused on making the patient understand the underlying issue. I would definitely recommend everyone to consult him, without thinking twice. One of the best nephro doctors in Chennai."</p>
+                        <p class="font-semibold text-gray-800">–  Patient with Hemodialysis and CKD</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 mb-4 relative z-10">"He explained clearly the root cause of the issue and allayed my fears. He pointed out safeguards to be taken, changed the medicine and gave some tips on the diet to be followed."</p>
+                        <p class="font-semibold text-gray-800">– Patient with Chronic Kidney Disease (CKD)</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 mb-4 relative z-10">"It is nothing to say that he is a good doctor. But when he say DONT WORRY to me it gives me a belief that I am in a right place. However critical am I, this DONT WORRY makes me happy that I can be cured. Thank you sir. Thanks a lot. Stay blessed and please serve to us."</p>
+                        <p class="font-semibold text-gray-800">– Critical Patient Care</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container mx-auto px-4">
+                <p class="text-lg mb-2">&copy; 2025 Dr. Raja Mahesh. All rights reserved.</p>
+                <p class="text-sm opacity-80">
+                    <i class="fas fa-heart text-red-400"></i>
+                    Crafted with care by one of his patients
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Preloader Logic
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                const mainContent = document.getElementById('main-content');
+                
+                preloader.classList.add('hidden');
+                mainContent.classList.add('visible');
+                
+                // Start scroll animations
+                observeElements();
+            }, 2500);
+        });
+
+        // Scroll Animation Observer
+        function observeElements() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add stagger effect to stat cards
+        const statCards = document.querySelectorAll('.stat-card');
+        statCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
