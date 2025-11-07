@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Raja Mahesh, MRCP - Nephrologist &amp; Renal Specialist</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Kidney-themed color palette */
+            --kidney-primary: #c42a33;
+            --kidney-secondary: #d0555c;
+            --kidney-accent1: #dc7f85;
+            --kidney-accent2: #e7aaad;
+            --kidney-light: #f3d4d6;
+            --medical-blue: #2c7da0;
+            --medical-teal: #468faf;
+            
+            /* Neutral colors */
+            --color-white: #ffffff;
+            --color-cream: #fefcfb;
+            --color-gray-light: #f5f5f5;
+            --color-gray: #666666;
+            --color-dark: #2d2d2d;
+            --color-black: #1a1a1a;
+            
+            /* Spacing */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+            --space-3xl: 96px;
+            
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-2xl: 32px;
+            --font-size-3xl: 48px;
+            --font-size-4xl: 64px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+            
+            /* Border radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-normal: 300ms ease;
+            --transition-slow: 500ms ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            color: var(--color-dark);
+            background-color: var(--color-cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Floating particles effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: var(--kidney-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            25% {
+                transform: translateY(-50px) translateX(20px) scale(1.1);
+            }
+            50% {
+                transform: translateY(-80px) translateX(-20px) scale(0.9);
+            }
+            75% {
+                transform: translateY(-30px) translateX(30px) scale(1.05);
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--kidney-primary) 0%, var(--kidney-secondary) 50%, var(--medical-teal) 100%);
+            overflow: hidden;
+            padding: var(--space-md);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M25,50 Q25,25 40,25 Q50,25 50,35 Q50,25 60,25 Q75,25 75,50 Q75,70 50,85 Q25,70 25,50 Z" fill="rgba(255,255,255,0.03)" /></svg>');
+            background-size: 100px 100px;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--color-white);
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .kidney-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto var(--space-md);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .hero h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: var(--font-size-xl);
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            opacity: 0.95;
+        }
+        
+        .hero .tagline {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+            margin-bottom: var(--space-xl);
+        }
+        
+        /* Floating Book Appointment Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--kidney-primary);
+            color: var(--color-white);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+            transition: all var(--transition-normal);
+            animation: slideInRight 1s ease-out 1s both;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .floating-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(196, 42, 51, 0.4);
+            background: var(--kidney-secondary);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        /* Section */
+        .section {
+            padding: var(--space-3xl) 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            color: var(--kidney-primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--kidney-primary), var(--medical-teal));
+            margin: var(--space-sm) auto 0;
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+        
+        .doctor-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 6px solid var(--kidney-light);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--kidney-accent2), var(--kidney-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: var(--kidney-primary);
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .about-text p {
+            margin-bottom: var(--space-sm);
+            font-size: var(--font-size-base);
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: var(--kidney-light);
+            padding: var(--space-md);
+            border-left: 4px solid var(--kidney-primary);
+            border-radius: var(--radius-sm);
+            margin: var(--space-md) 0;
+            font-weight: 500;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--kidney-accent2);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--kidney-accent2), var(--kidney-light));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .card h3 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+            color: var(--kidney-primary);
+        }
+        
+        .card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-gray);
+            line-height: 1.6;
+        }
+        
+        /* Specialties Grid */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+        
+        .specialty-item {
+            background: var(--color-white);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--kidney-primary);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .specialty-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--medical-teal);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .specialty-item::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--kidney-light);
+            color: var(--kidney-primary);
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        /* Experience Badge */
+        .experience-badge {
+            background: linear-gradient(135deg, var(--kidney-primary), var(--kidney-secondary));
+            color: var(--color-white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .experience-badge h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .experience-badge p {
+            font-size: var(--font-size-lg);
+            opacity: 0.95;
+        }
+        
+        /* Locations */
+        .locations-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .location-item {
+            background: var(--color-white);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            transition: all var(--transition-normal);
+        }
+        
+        .location-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .location-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--kidney-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        /* Philosophy Section */
+        .philosophy-box {
+            background: linear-gradient(135deg, var(--kidney-light), var(--color-white));
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            border: 3px solid var(--kidney-accent2);
+            position: relative;
+            margin-top: var(--space-lg);
+        }
+        
+        .philosophy-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 80px;
+            color: var(--kidney-accent2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .philosophy-box p {
+            font-size: var(--font-size-lg);
+            line-height: 1.8;
+            color: var(--color-dark);
+            margin-bottom: var(--space-md);
+            font-style: italic;
+        }
+        
+        .ratings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .rating-item {
+            text-align: center;
+            padding: var(--space-md);
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .rating-item::before {
+            content: '⭐';
+            display: block;
+            font-size: 32px;
+            margin-bottom: var(--space-xs);
+        }
+        
+        /* Services Icons */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-lg);
+        }
+        
+        .service-card {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: scale(1.05);
+            border-color: var(--kidney-primary);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--kidney-primary), var(--kidney-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto var(--space-md);
+            color: var(--color-white);
+        }
+        
+        .service-card h3 {
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            color: var(--kidney-primary);
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .testimonial-card {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--kidney-primary);
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 20px;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--color-gray);
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--kidney-primary);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--kidney-primary), var(--kidney-secondary));
+            color: var(--color-white);
+            padding: var(--space-2xl) 0 var(--space-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M25,50 Q25,25 40,25 Q50,25 50,35 Q50,25 60,25 Q75,25 75,50 Q75,70 50,85 Q25,70 25,50 Z" fill="rgba(255,255,255,0.03)" /></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-section h3 {
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-md);
+        }
+        
+        .footer-section p,
+        .footer-section ul {
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: var(--space-xs);
+        }
+        
+        .footer-section ul li::before {
+            content: '•';
+            margin-right: var(--space-xs);
+            color: var(--kidney-light);
+        }
+        
+        .footer-bottom {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0.8;
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .hero .subtitle {
+                font-size: var(--font-size-lg);
+            }
+            
+            .hero .tagline {
+                font-size: var(--font-size-base);
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .doctor-photo {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .cards-grid,
+            .specialties-grid,
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: var(--space-sm) var(--space-md);
+                font-size: var(--font-size-sm);
+            }
+            
+            .section {
+                padding: var(--space-2xl) 0;
+            }
+        }
+        
+        /* Sparkle animation for Easter egg */
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkle 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://pplx-res.cloudinary.com/image/upload/v1755082976/pplx_project_search_images/9c05a1db73a819c309281a59ea3b8f61c8ac4c2a.png" alt="Kidneys Icon" class="kidney-icon">
+            <h1>Dr. Raja Mahesh, MRCP</h1>
+            <p class="subtitle">Nephrologist &amp; Renal Specialist</p>
+            <p class="tagline">Over 30 Years of Excellence in Kidney Care</p>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Dr. Raja Mahesh</h2>
+            <div class="about-content fade-in">
+                <div class="doctor-photo">👨‍⚕️</div>
+                <div class="about-text">
+                    <p>Dr. Raja Mahesh is a highly accomplished and compassionate nephrologist with over three decades of dedicated service in the field of kidney care. His journey in medicine has been marked by exceptional academic excellence and unwavering commitment to patient welfare.</p>
+                    <div class="highlight">
+                        🏆 Ranked 74th in All India Postgraduate Medical Entrance Exam (out of 70,000 candidates)
+                    </div>
+                    <p>Throughout his distinguished career, Dr. Mahesh has earned multiple gold medals in Surgery, Pathology, and Pharmacology, alongside numerous university honors. His approach to patient care combines cutting-edge medical knowledge with genuine empathy, ensuring that every patient receives personalized attention and comprehensive treatment.</p>
+                    <p>Known for his patient education focus and attentive listening, Dr. Mahesh believes in empowering patients to understand their conditions and participate actively in their treatment journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Credentials Section -->
+    <section class="section" style="background-color: var(--color-gray-light);">
+        <div class="container">
+            <h2 class="section-title fade-in">Credentials &amp; Education</h2>
+            <div class="cards-grid fade-in">
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>MBBS</h3>
+                    <p>Madras University, Chennai</p>
+                    <p><strong>1993</strong></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏥</div>
+                    <h3>MRCP (UK)</h3>
+                    <p>Royal Colleges of Physicians, London</p>
+                    <p><strong>1998</strong></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏛️</div>
+                    <h3>IMA Member</h3>
+                    <p>Indian Medical Association</p>
+                    <p><strong>Active Member</strong></p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👑</div>
+                    <h3>RCP Member</h3>
+                    <p>Royal College of Physicians</p>
+                    <p><strong>Distinguished Member</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience & Expertise Section -->
+    <section class="section" id="expertise">
+        <div class="container">
+            <h2 class="section-title fade-in">Experience &amp; Expertise</h2>
+            <div class="experience-badge fade-in">
+                <h2>30+ Years</h2>
+                <p>of Excellence in Nephrology</p>
+            </div>
+            <div class="specialties-grid fade-in">
+                <div class="specialty-item">Chronic Kidney Disease (CKD) Management</div>
+                <div class="specialty-item">Dialysis (Hemodialysis &amp; Peritoneal)</div>
+                <div class="specialty-item">Kidney Transplant Care</div>
+                <div class="specialty-item">Acute Kidney Injury (AKI)</div>
+                <div class="specialty-item">Kidney Stones Treatment</div>
+                <div class="specialty-item">Nephrotic Syndrome</div>
+                <div class="specialty-item">Polycystic Kidney Disease</div>
+                <div class="specialty-item">Urinary Tract Infections</div>
+                <div class="specialty-item">Hypertension &amp; Kidney Health</div>
+                <div class="specialty-item">Nephrology ICU Care</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Practice Locations Section -->
+    <section class="section" style="background-color: var(--color-gray-light);">
+        <div class="container">
+            <h2 class="section-title fade-in">Practice Locations</h2>
+            <div class="locations-list fade-in">
+                <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div>
+                        <h3 style="color: var(--kidney-primary); margin-bottom: 4px;">Apollo Hospitals</h3>
+                        <p style="margin: 0;">Greams Road, Chennai</p>
+                    </div>
+                </div>
+                <div class="location-item">
+                    <div class="location-icon">📍</div>
+                    <div>
+                        <h3 style="color: var(--kidney-primary); margin-bottom: 4px;">Apollo First Med Hospitals</h3>
+                        <p style="margin: 0;">Kilpauk, Chennai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Patient Care Philosophy Section -->
+    <section class="section" id="philosophy">
+        <div class="container">
+            <h2 class="section-title fade-in">Patient Care Philosophy</h2>
+            <div class="philosophy-box fade-in">
+                <p>Known for compassionate, attentive care with a focus on patient education and personalized treatment plans</p>
+                <div class="ratings-grid">
+                    <div class="rating-item">
+                        <strong>Highly rated for friendliness</strong>
+                    </div>
+                    <div class="rating-item">
+                        <strong>Excellent explanation clarity</strong>
+                    </div>
+                    <div class="rating-item">
+                        <strong>High treatment satisfaction</strong>
+                    </div>
+                    <div class="rating-item">
+                        <strong>Empathetic approach to care</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="section" style="background-color: var(--color-gray-light);">
+        <div class="container">
+            <h2 class="section-title fade-in">Services Offered</h2>
+            <div class="services-grid fade-in">
+                <div class="service-card">
+                    <div class="service-icon">💎</div>
+                    <h3>Kidney Stone Treatment</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>Dialysis Services</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Kidney Transplant Surgery</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Chronic Kidney Disease Management</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>Nephrology Consultation</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚨</div>
+                    <h3>Emergency Kidney Care</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">Patient Testimonials</h2>
+            <div class="testimonials-grid fade-in">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Dr. Raja Mahesh is expert in treating kidney disease. I am undergoing treatment with him since 6 years. He has saved my life. Thank you sir for being care taking and be patient with me in clearing all my doubts. We are always grateful to you sir."</p>
+                    <p class="testimonial-author">— Patient with Chronic Kidney Disease (CKD)</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Treatment satisfaction, Life-saving care</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"I had a great experience with Doctor. He is extremely good and understanding. Rather than prescribing loads of meds, he is more focused on making the patient understand the underlying issue. I would definitely recommend everyone to consult him, without thinking twice. One of the best nephro doctors in Chennai."</p>
+                    <p class="testimonial-author">— Patient with Dialysis/Hemodialysis and CKD</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Doctor friendliness, Explanation, Treatment satisfaction</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"He explained clearly the root cause of the issue and allayed my fears. He pointed out safeguards to be taken, changed the medicine and gave some tips on the diet to be followed."</p>
+                    <p class="testimonial-author">— Patient with Chronic Kidney Disease (CKD)</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Explanation of the health issue</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"It is nothing to say that he is a good doctor. But when he say DONT WORRY to me it gives me a belief that I am in a right place. However critical am I, this DONT WORRY makes me happy that I can be cured. Thank you sir. Thanks a lot. Stay blessed and please serve to us."</p>
+                    <p class="testimonial-author">— Critical Patient Care</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Reassuring approach, Compassionate care</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Raja Mahesh sir very very good sir. Its use is very good sir. I am still alive with the treatment. I (Ratan Debnath) done kidney transplant in 2021."</p>
+                    <p class="testimonial-author">— Ratan Debnath, Kidney Transplant Patient</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Successful transplant, Long-term recovery</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"We are very comfortable with the doctor. Thanks for your advice and suggestions. Best Doctor I have met in life."</p>
+                    <p class="testimonial-author">— General Nephrology Care Patient</p>
+                    <p style="font-size: 12px; color: var(--color-gray); margin-top: 8px;">Happy with: Patient comfort, Best experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dr. Raja Mahesh, MRCP</h3>
+                    <p>Nephrologist &amp; Renal Specialist</p>
+                    <p>Over 30 years of dedicated service in kidney care</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Languages Spoken</h3>
+                    <ul>
+                        <li>English</li>
+                        <li>Hindi</li>
+                        <li>Tamil</li>
+                    </ul>
+                    <p style="margin-top: 20px;"><strong>Practice Locations:</strong></p>
+                    <ul>
+                        <li>Apollo Hospitals, Greams Road</li>
+                        <li>Apollo First Med Hospitals, Kilpauk</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Professional Affiliations</h3>
+                    <ul>
+                        <li>MRCP (UK) - Royal Colleges of Physicians</li>
+                        <li>Indian Medical Association (IMA)</li>
+                        <li>Royal College of Physicians (RCP)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>✨ Crafted by one of his grateful patients ✨</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Book Appointment Button -->
+    <a href="#" class="floating-btn">📅 Book Appointment</a>
+    
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 60 + 20;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all fade-in elements
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+            
+            // Easter egg: Create sparkles on click
+            let clickCount = 0;
+            document.addEventListener('click', (e) => {
+                clickCount++;
+                
+                // Every 10th click creates a sparkle
+                if (clickCount % 10 === 0) {
+                    createSparkle(e.clientX, e.clientY);
+                }
+            });
+        });
+        
+        // Sparkle Easter egg
+        function createSparkle(x, y) {
+            const colors = ['#c42a33', '#d0555c', '#dc7f85', '#e7aaad', '#468faf'];
+            const sparkleCount = 8;
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.width = '20px';
+                sparkle.style.height = '20px';
+                sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.zIndex = '9999';
+                
+                const angle = (i / sparkleCount) * Math.PI * 2;
+                const distance = 50;
+                const offsetX = Math.cos(angle) * distance;
+                const offsetY = Math.sin(angle) * distance;
+                
+                sparkle.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
